@@ -93,10 +93,27 @@ a {
   color: var(--color-text);
 }
 
-.brand img {
+.brand-logo {
+  position: relative;
+  flex-shrink: 0;
   width: 72.8px;
   height: 72.8px;
-  mix-blend-mode: multiply;
+}
+
+/* The logo circle, sized and placed to match the original logo artwork
+   (82% wide, centred), coloured with the accent. */
+.brand-logo::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.brand-logo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-name {
@@ -149,56 +166,70 @@ a {
 
 /* Hero */
 .hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: flex-start;
-  padding-top: clamp(100px, 24vh, 260px);
-  background-size: cover;
-  background-position: center;
+  background: var(--color-light);
   overflow: hidden;
 }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 19, 18, 0.15);
-}
-
+/* Wide screens: text bottom-left, orange block + photo on the right. */
 .hero-container {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-top: 32px;
 }
 
 .hero-content {
-  width: 55%;
-  min-width: 340px;
-  max-width: 984px;
-}
-
-.hero-box {
-  background: rgba(27, 25, 24, 0.88);
-  color: var(--color-text-light);
-  padding: clamp(32px, 4vw, 64px);
+  flex: 1;
+  max-width: 560px;
+  padding-bottom: clamp(48px, 10vh, 120px);
 }
 
 .section-heading.hero-heading {
-  color: var(--color-text-light);
+  color: var(--color-text);
+  margin-bottom: 16px;
 }
 
-.hero-box p {
+.hero-body {
   color: var(--color-accent);
   font-size: clamp(1.15rem, 1.6vw, 1.5rem);
-  font-weight: 600;
-  margin: 0 0 28px;
-  line-height: 1.5;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .hero .btn {
-  margin-top: 28px;
+  margin-top: 32px;
+  color: var(--color-text);
   font-size: clamp(0.95rem, 1.1vw, 1.15rem);
   padding: clamp(18px, 1.6vw, 24px) clamp(32px, 2.8vw, 44px);
+}
+
+/* Box the photo and orange block share. The photo fills its full height
+   and reaches the bottom of the section; the block stops a little short. */
+.hero-visual {
+  position: relative;
+  flex-shrink: 0;
+  height: clamp(480px, calc(100vh - 150px), 860px);
+  aspect-ratio: 3 / 4;
+  max-width: 55%;
+}
+
+.hero-shape {
+  position: absolute;
+  inset: 3% 0 6% 0;
+  background: var(--color-accent);
+  /* Rectangle with a notch cut into the left edge. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 43.6%, 15.7% 30.6%, 0 30.6%);
+}
+
+.hero-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: none;
 }
 
 /* Generic section */
@@ -362,7 +393,8 @@ a {
   grid-column: 1 / -1;
   margin-top: 24px;
   padding: 40px;
-  background: #a8482a;
+  /* A darker shade of the accent (was #a8482a). */
+  background: color-mix(in srgb, var(--color-accent) 75%, black);
   color: var(--color-text-light);
   border-radius: 12px;
 }
@@ -1028,7 +1060,7 @@ a {
     gap: 10px;
   }
 
-  .brand img {
+  .brand-logo {
     width: 48px;
     height: 48px;
   }
@@ -1127,17 +1159,27 @@ a {
     margin-left: 0;
   }
 
-  .hero {
-    align-items: flex-end;
-    padding-top: 0;
-    padding-bottom: 64px;
-    min-height: calc(100vh - 66px);
+  /* Narrow screens: text on top, orange block + photo underneath. */
+  .hero-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
   }
 
   .hero-content {
-    width: 100%;
-    min-width: 0;
     max-width: none;
+    padding-bottom: 0;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+
+  .hero-shape {
+    /* Notch cut into the top edge instead. */
+    clip-path: polygon(0 0, 37.1% 0, 49.5% 10.1%, 49.5% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .section {
