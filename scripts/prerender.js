@@ -22,7 +22,7 @@ const posts = JSON.parse(readFileSync(join(rootDir, 'src', 'data', 'substack-pos
 const routes = [
   '/',
   '/about',
-  // '/product-revenue-map': add back when comingSoon is off in content/approach.md
+  '/product-revenue-map',
   '/newsletter',
   '/impressum',
   '/datenschutzerklarung',
@@ -104,6 +104,7 @@ for (const [from, to] of legacyRedirects) {
 const PRIORITY = {
   '/': '1.0',
   '/about': '0.8',
+  '/product-revenue-map': '0.9',
   '/newsletter': '0.7',
   '/impressum': '0.1',
   '/datenschutzerklarung': '0.1',

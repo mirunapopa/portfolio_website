@@ -1,25 +1,26 @@
 ---
 # While this is true, the homepage section and /product-revenue-map/ show
-# the teaser below instead of the offer. Set to false to show the offer.
-comingSoon: true
+# the teaser below instead of the offer. Set to true to hide the offer again
+# (and take /product-revenue-map out of scripts/prerender.js and the sitemap).
+comingSoon: false
 teaser:
   label: "Coming soon"
   title: "Something exciting is cooking"
   body: "Stay tuned."
 label: "My approach"
 title: "The Product Revenue Map"
-tagline: "The middle part is what I put on a map for you."
+tagline: "Which revenue gap has nobody looked at yet?"
 listTitle: "What you get"
 items:
-  - icon: "gap"
-    title: "One gap to fix first:"
-    body: "what it's worth in euros, and a way to tell if the fix worked."
   - icon: "verdict"
-    title: "A verdict on your launches:"
-    body: "which ones moved revenue, and which didn't."
+    title: "A verdict on your changes:"
+    body: "which of your recent launches and tests paid off, and which didn't."
+  - icon: "gap"
+    title: "The next 2 to 3 experiments:"
+    body: "planned on your biggest gap, with a euro figure on what it's worth."
 cta: "More info"
 ctaLink: "/product-revenue-map/"
 ---
-See which product changes moved your revenue, which didn't, and what to fix first. **In 2 to 3 weeks, without giving anyone access to your systems.**
+Every product leaks money somewhere between the first open and the renewal. **In one week, I show you which of your recent changes paid off, and where you lose paying users.**
 
-I joke that companies run on "code → magic → revenue". Someone ships, something happens, and money comes out at the end. **Nobody owns the middle part.**
+Then I plan the next 2 to 3 experiments to close the biggest gap, with a euro figure on what it's worth.
