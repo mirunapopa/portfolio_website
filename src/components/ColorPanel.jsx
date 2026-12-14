@@ -5,6 +5,7 @@ import './ColorPanel.css'
 
 const COLORS = [
   { name: '--color-accent', label: 'Accent' },
+  { name: '--color-accent-2', label: 'Second accent' },
   { name: '--color-dark', label: 'Dark' },
   { name: '--color-dark-2', label: 'Dark 2' },
   { name: '--color-light', label: 'Light background' },

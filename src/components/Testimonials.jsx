@@ -18,9 +18,13 @@ export default function Testimonials() {
   if (!items?.length) return null
 
   return (
-    <section className="section section-light testimonials">
+    <section className="section section-accent zigzag-top testimonials">
       <div className="container">
-        {label && <Reveal as="p" className="testimonials-label">{label}</Reveal>}
+        {label && (
+          <Reveal as="h2" className="section-heading center">
+            {label}
+          </Reveal>
+        )}
         <div
           className={`testimonials-grid${
             items.length === 1 ? ' testimonials-grid-single' : ''

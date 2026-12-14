@@ -16,14 +16,14 @@ export default function Hero() {
             href={ctaLink}
             target="_blank"
             rel="noreferrer"
-            className="btn"
+            className="btn hero-btn"
             onClick={() => analytics.ctaClicked({ location: 'hero' })}
           >
             {cta}
           </a>
         </div>
         <div className="hero-visual">
-          {/* Orange block drawn in CSS so it follows --color-accent. */}
+          {/* Accent block drawn in CSS so it follows --color-accent. */}
           <div className="hero-shape" aria-hidden="true" />
           <img src={heroImg} alt={`Portrait of ${name}`} className="hero-photo" fetchpriority="high" />
         </div>

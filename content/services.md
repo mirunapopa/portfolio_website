@@ -1,15 +1,19 @@
 ---
 title: "My services."
-location: "Based in Berlin, Germany. Available globally."
+location: "Based in Berlin, Germany. **Available globally.**"
 cta: "Book a Call"
 ctaLink: "https://calendly.com/mirunapopa"
 tiers:
-  - title: "For small businesses (Team Size: 1-10 OR Pre-Seed/Seed stage)"
-    intro: "I have fixed scope offers. Customizable depending on the problem. Main components:"
+  - title: "Small businesses"
+    size: "1-10"
+    details:
+      - "Pre-seed / Seed"
     items:
-      - "Interviews with team members on the problem & solution considered"
-      - "Validating current approach, metrics, analytics setup"
-      - "A go/no-go recommendation depending on results"
+      - "Fixed-scope project, tailored to your problem"
+      - "Interviews with your team about the problem and the solutions you're considering"
+      - "A check of your current approach, metrics and analytics setup"
+      - "A clear go/no-go recommendation"
+    # Not shown in the new design; kept in case they come back.
     addons:
       label: "Additional services that can be added:"
       items:
@@ -17,18 +21,26 @@ tiers:
         - "Self service options (dashboards)"
         - "Checkpoint at a later point in time to check if results were achieved"
         - "Product recommendations based on results"
-  - title: "For medium businesses (Team Size: 10-50 OR Series A/B)"
-    intro: "Recommended fractional engagements of 2-3 days/week OR fixed scope offers" 
+  - title: "Medium businesses"
+    size: "10-50"
+    details:
+      - "Series A/B"
+      - "Fractional (2–3 days/week) or fixed-scope"
     items:
-      - "Appropriate when there are multiple stakeholders to align"
-      - "Similar to smaller businesses but allowing for more ambiguity as part of the scope"
-      - "Minimum engagement of 3 months"
-  - title: "For larger businesses (Team Size: 50+ OR Series C/Post-IPO)"
-    intro: "Embedded Support, available for 40h/week — An experienced Product Analyst in your team's corner, on an extended or full-time basis. Pipelines, experimentation frameworks, analytics infrastructure — built properly, from the inside."
-    items: 
-    - "Recommended when you need a full time senior for a short period of time"
-    - "Scope fully customizable and allowed ambiguous scope"
+      - "The same approach as for small businesses, with more room for an open scope"
+      - "A good fit when several stakeholders need to be aligned"
+      - "Minimum 3 months"
+  - title: "Large businesses"
+    size: "50+"
+    details:
+      - "Series C / Post-IPO"
+      - "Embedded support, 40h/week"
+    items:
+      - "A senior Product Analyst on your team, full time, for a set period"
+      - "Pipelines, experimentation frameworks and analytics infrastructure, built properly from the inside"
+      - "Fully customisable scope, open-ended if needed"
 
+# Not shown in the new design; kept in case it comes back.
 sampleTimeline:
   title: "What a longer engagement can look like"
   note: "Every plan is scoped to where you're starting from — here's one shape a 12-week engagement often takes."
@@ -61,4 +73,6 @@ faq:
   - question: "What kind of companies have you worked with?"
     answer: "12+ years across companies including Bolt, Delivery Hero, King (Candy Crush), and EyeEm — spanning ride-hailing, food delivery, gaming, and B2B/B2C product analytics."
 ---
-A fractional product analytics consultant gives your team senior-level analytics expertise — metrics, tracking, and experimentation — without the cost or commitment of a full-time hire. Whether you're starting from zero or scaling what's already there, I'll help you figure out where to focus and what to do next. Clear scope, honest pricing, and no surprises along the way.
+A fractional product analytics consultant gives your team senior-level analytics expertise (metrics, tracking, and experimentation) without the cost or commitment of a full-time hire.
+
+**Whether you're starting from zero or scaling** what's already there, I'll help you figure out where to focus and what to do next. **Clear scope, honest pricing, and no surprises along the way.**

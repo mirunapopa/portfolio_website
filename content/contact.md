@@ -1,5 +1,5 @@
 ---
-title: "Contact me."
+title: "Just get in touch"
 email: "hello@mirunapopa.com"
 social:
   label: "mirunapopa"

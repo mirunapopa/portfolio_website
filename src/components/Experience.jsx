@@ -1,36 +1,32 @@
 import ReactMarkdown from 'react-markdown'
 import content from '../lib/content.js'
 import Reveal from './Reveal.jsx'
-import boltLogo from '../assets/logos/bolt.png'
-import kingLogo from '../assets/logos/king.png'
-import deliveryHeroLogo from '../assets/logos/delivery-hero.avif'
-import eyeEmLogo from '../assets/logos/eyeem.png'
+import Icon from './Icon.jsx'
 
 const LOGOS = {
-  Bolt: boltLogo,
-  'Delivery Hero': deliveryHeroLogo,
-  King: kingLogo,
-  EyeEm: eyeEmLogo,
+  Bolt: 'bolt',
+  'Delivery Hero': 'delivery-hero',
+  King: 'king',
+  EyeEm: 'eyeem',
 }
 
+// Company logos plus the closing line. The per-company descriptions in
+// content/experience.md aren't shown in this design.
 export default function Experience() {
   const { items = [], footer } = content.experience
 
   return (
-    <section className="section section-dark experience">
+    <section className="section section-light experience">
       <div className="container">
-        <div className="experience-grid">
+        <ul className="experience-logos">
           {items.map((item, i) => (
-            <Reveal as="div" key={item.name} delay={i * 80} className="experience-card">
-              <img className="experience-logo-img" src={LOGOS[item.name]} alt={item.name} />
-              <div className="section-body">
-                <ReactMarkdown>{item.body}</ReactMarkdown>
-              </div>
+            <Reveal as="li" key={item.name} delay={i * 80} className={`experience-logo experience-logo-${LOGOS[item.name]}`}>
+              <Icon name={`logos/${LOGOS[item.name]}`} label={item.name} />
             </Reveal>
           ))}
-        </div>
-        <Reveal as="p" className="experience-footer">
-          {footer}
+        </ul>
+        <Reveal as="div" className="experience-footer">
+          <ReactMarkdown>{footer}</ReactMarkdown>
         </Reveal>
       </div>
     </section>
