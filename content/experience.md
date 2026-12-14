@@ -1,5 +1,5 @@
 ---
-footer: "12+ years building data systems that scale."
+footer: "12+ years building data systems that **scale.**"
 items:
   - name: "Bolt"
     body: |

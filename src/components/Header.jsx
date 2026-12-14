@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import content from '../lib/content.js'
-import logo from '../assets/logo.png'
+import logoLetters from '../assets/logo-letters.png'
 import { analytics } from '../lib/analytics.js'
 
 export default function Header() {
@@ -25,7 +25,10 @@ export default function Header() {
             <span />
           </button>
           <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
-            <img src={logo} alt={`${name} logo`} />
+            {/* The circle is drawn in CSS (.brand-logo::before) so it follows --color-accent. */}
+            <span className="brand-logo">
+              <img src={logoLetters} alt={`${name} logo`} />
+            </span>
             <span>
               <span className="brand-name" style={{ display: 'block' }}>
                 {name}

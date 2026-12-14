@@ -22,6 +22,7 @@ const posts = JSON.parse(readFileSync(join(rootDir, 'src', 'data', 'substack-pos
 const routes = [
   '/',
   '/about',
+  // '/product-revenue-map': add back when comingSoon is off in content/approach.md
   '/newsletter',
   '/impressum',
   '/datenschutzerklarung',

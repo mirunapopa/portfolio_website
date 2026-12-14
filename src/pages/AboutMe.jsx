@@ -2,11 +2,12 @@ import ReactMarkdown from 'react-markdown'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Reveal from '../components/Reveal.jsx'
-import ServicesSection from '../components/Services.jsx'
+import SectionLabel from '../components/SectionLabel.jsx'
 import Testimonials from '../components/Testimonials.jsx'
-import BookCall from '../components/BookCall.jsx'
+import Faq from '../components/Faq.jsx'
 import content from '../lib/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
+import aboutPhoto from '../assets/about-portrait.jpg'
 
 function splitSections(body) {
   return body
@@ -20,13 +21,13 @@ function splitSections(body) {
 }
 
 const SITE_URL = 'https://mirunapopa.com'
-const PAGE_URL = `${SITE_URL}/about/`
 
 export default function AboutMe() {
   const { title, metaTitle, metaDescription, body } = content['about-me']
   const [story, ...moreSections] = splitSections(body)
-  const { body: servicesBody, tiers = [], faq = [] } = content.services
+  const { faq = [] } = content.services
   const { items: testimonials = [] } = content.testimonials
+  const { name } = content.site
   usePageMeta({
     title: metaTitle,
     description: metaDescription,
@@ -64,32 +65,6 @@ export default function AboutMe() {
       },
       {
         '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: 'Fractional Product Analytics',
-        serviceType: 'Product Analytics Consulting',
-        description: servicesBody,
-        url: `${PAGE_URL}#services`,
-        provider: {
-          '@type': 'Person',
-          name: 'Miruna Popa',
-          url: `${SITE_URL}/`,
-        },
-        areaServed: 'Worldwide',
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Engagement options',
-          itemListElement: tiers.map((tier) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: tier.title,
-              description: [tier.intro, ...(tier.items ?? [])].join(' '),
-            },
-          })),
-        },
-      },
-      {
-        '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: faq.map((item) => ({
           '@type': 'Question',
@@ -107,45 +82,44 @@ export default function AboutMe() {
     <>
       <Header />
 
-      <section className="section section-light about-section about-hero">
+      <section className="section section-light about-hero">
         <div className="container">
-          <Reveal as="h1" className="about-title">
+          <Reveal as="h1" className="section-heading about-title">
             {title}
           </Reveal>
         </div>
       </section>
 
       {story && (
-        <section className="section section-light about-section">
+        <section className="section section-light about-story-section">
           <div className="container">
-            <Reveal as="div" className="about-story">
-              <h2 className="about-heading">{story.heading}</h2>
-              <div className="section-body">
+            <SectionLabel>{story.heading}</SectionLabel>
+            <div className="about-story">
+              <Reveal as="div" className="section-body about-story-text">
                 <ReactMarkdown>{story.body}</ReactMarkdown>
-              </div>
-            </Reveal>
+              </Reveal>
+              <Reveal as="div" delay={100} className="about-story-photo">
+                <img src={aboutPhoto} alt={`Photo of ${name}`} loading="lazy" />
+              </Reveal>
+            </div>
           </div>
         </section>
       )}
 
-      <Testimonials />
-
       {moreSections.map((section) => (
-        <section className="section section-light about-section" key={section.heading}>
+        <section className="section section-light" key={section.heading}>
           <div className="container">
-            <Reveal as="div" className="about-text-right">
-              <h2 className="about-heading">{section.heading}</h2>
-              <div className="section-body">
-                <ReactMarkdown>{section.body}</ReactMarkdown>
-              </div>
+            <SectionLabel>{section.heading}</SectionLabel>
+            <Reveal as="div" className="section-body about-story-text">
+              <ReactMarkdown>{section.body}</ReactMarkdown>
             </Reveal>
           </div>
         </section>
       ))}
 
-      <ServicesSection />
+      <Testimonials />
 
-      <BookCall page="about-me" />
+      <Faq />
 
       <Footer />
     </>

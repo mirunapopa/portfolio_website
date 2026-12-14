@@ -1,5 +1,5 @@
 ---
-label: What others think
+label: What others have to say
 items:
   - name: Tobias Poel
     role: Lead Engineer, EyeEm
