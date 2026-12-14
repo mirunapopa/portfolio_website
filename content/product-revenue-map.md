@@ -1,5 +1,12 @@
 ---
 # Source of truth for the offer: student-package offer/offer.md (reshaped 2026-12-14).
+# comingSoon: true shows the teaser on this page instead of the offer.
+comingSoon: false
+# unlisted: true keeps the page live for anyone with the link, but out of
+# the sitemap and out of search results (noindex). Nothing on the site links
+# to it while the homepage section shows its teaser.
+unlisted: true
+
 metaTitle: "The Product Revenue Map | Miruna Popa"
 metaDescription: "For founders of apps, games and subscription products. In one week, see which of your recent changes paid off, where you lose paying users, and the next 2 to 3 experiments to close the biggest gap."
 
@@ -15,17 +22,17 @@ hero:
 
 steps:
   label: "How it works"
-  title: "One week, three answers"
+  title: "Three steps, start to finish"
   items:
+    - icon: "step-call"
+      title: "The call"
+      body: "30 minutes, free. We check if your data can answer the question. If it can't, I'll tell you, and you pay nothing."
     - icon: "step-proposal"
-      title: "The map"
-      body: "I split your revenue into the parts behind it: new users, users who start paying, what they pay, and how long they stay. Then I check that they add up to the revenue you report."
-    - icon: "verdict"
-      title: "What paid off"
-      body: "You pick up to 5 changes from the last 12 months, launches or A/B tests. Each one gets a verdict: moved it, no clear change, or can't tell."
-    - icon: "gap"
-      title: "What to test next"
-      body: "Each gap gets a euro figure, measured against your own best period. Then I plan the next 2 to 3 experiments on the biggest one."
+      title: "The access"
+      body: "We sign an NDA, and you give me read-only access. You pick up to 5 changes from the last 12 months: launches or A/B tests."
+    - icon: "step-delivery"
+      title: "The map & what paid off"
+      body: "In one week: your revenue split into its parts, a verdict on each change, a euro figure on each gap, and the next 2 to 3 experiments to close the biggest one. We go through it together in a 1-hour call."
 
 details:
   label: "The details"
@@ -41,7 +48,7 @@ details:
     - "Read-only access to your analytics, your database, and your revenue data (App Store Connect, Google Play, RevenueCat or Stripe). Exports work if access is hard."
     - "A rough list of what you shipped or tested, and when"
     - "A few hours of your team's time"
-  needNote: "I work read-only, under an NDA and a data processing agreement, and I never copy personal data out of your systems."
+  needNote: "I work read-only, under an NDA, and I never copy personal data out of your systems."
 
 pricing:
   label: "Price"

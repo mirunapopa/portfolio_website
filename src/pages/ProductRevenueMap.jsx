@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -43,10 +44,10 @@ function CtaButton({ location, className = '' }) {
   )
 }
 
-// While content/approach.md has comingSoon: true, this page shows the
-// teaser only. The offer below stays ready for when it's switched off.
+// Switches live in content/product-revenue-map.md: comingSoon shows the
+// teaser instead of the offer; unlisted keeps the page out of search.
 export default function ProductRevenueMap() {
-  if (content.approach.comingSoon) return <ComingSoonPage />
+  if (content['product-revenue-map'].comingSoon) return <ComingSoonPage />
   return <ProductRevenueMapPage />
 }
 
@@ -67,7 +68,21 @@ function ComingSoonPage() {
   )
 }
 
+// Adds <meta name="robots" content="noindex"> while the page is mounted.
+// Prerendering captures it, so the static HTML carries it too.
+function useNoIndex(enabled) {
+  useEffect(() => {
+    if (!enabled) return undefined
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [enabled])
+}
+
 function ProductRevenueMapPage() {
+  useNoIndex(content['product-revenue-map'].unlisted)
   const { metaTitle, metaDescription, hero, steps, details, pricing, whyMe, faq = [], closing } =
     content['product-revenue-map']
 

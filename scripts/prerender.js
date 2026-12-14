@@ -101,6 +101,10 @@ for (const [from, to] of legacyRedirects) {
 // public/sitemap.xml is static and can't know about posts that rotate in
 // and out of the feed, so regenerate it here from the same route list
 // that just got prerendered — keeps it accurate on every build.
+// Prerendered (so a shared link gets a real page), but kept out of the
+// sitemap while unlisted: true in content/product-revenue-map.md.
+const UNLISTED = ['/product-revenue-map']
+
 const PRIORITY = {
   '/': '1.0',
   '/about': '0.8',
@@ -113,6 +117,7 @@ const PRIORITY = {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
+  .filter((route) => !UNLISTED.includes(route))
   .map((route) => {
     const loc = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}/`
     const priority = PRIORITY[route] ?? '0.6'

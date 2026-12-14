@@ -1,8 +1,8 @@
 ---
-# While this is true, the homepage section and /product-revenue-map/ show
-# the teaser below instead of the offer. Set to true to hide the offer again
-# (and take /product-revenue-map out of scripts/prerender.js and the sitemap).
-comingSoon: false
+# While this is true, the homepage section shows the teaser below instead
+# of the Product Revenue Map. The page itself has its own switches in
+# content/product-revenue-map.md.
+comingSoon: true
 teaser:
   label: "Coming soon"
   title: "Something exciting is cooking"
