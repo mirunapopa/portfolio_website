@@ -1,4 +1,4 @@
-import ReactMarkdown from 'react-markdown'
+import { useEffect } from 'react'
 import Header from '../components/Header.jsx'
 import Footer from '../components/Footer.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -29,25 +29,6 @@ function imageFor(name) {
   return match ? match[1] : null
 }
 
-// The markdown body holds the longer prose, split by "# Heading".
-function sectionsByHeading(body = '') {
-  const out = {}
-  body
-    .split(/^# /m)
-    .map((chunk) => chunk.trim())
-    .filter(Boolean)
-    .forEach((chunk) => {
-      const [heading, ...rest] = chunk.split('\n')
-      out[heading.trim()] = rest.join('\n').trim()
-    })
-  return out
-}
-
-// Inline-only markdown (bold) for short strings such as table cells.
-function Inline({ children }) {
-  return <ReactMarkdown components={{ p: ({ children: c }) => <>{c}</> }}>{children}</ReactMarkdown>
-}
-
 function CtaButton({ location, className = '' }) {
   const { cta, ctaLink } = content['product-revenue-map']
   return (
@@ -63,10 +44,10 @@ function CtaButton({ location, className = '' }) {
   )
 }
 
-// While content/approach.md has comingSoon: true, this page shows the
-// teaser only. The offer below stays ready for when it's switched off.
+// Switches live in content/product-revenue-map.md: comingSoon shows the
+// teaser instead of the offer; unlisted keeps the page out of search.
 export default function ProductRevenueMap() {
-  if (content.approach.comingSoon) return <ComingSoonPage />
+  if (content['product-revenue-map'].comingSoon) return <ComingSoonPage />
   return <ProductRevenueMapPage />
 }
 
@@ -87,27 +68,23 @@ function ComingSoonPage() {
   )
 }
 
+// Adds <meta name="robots" content="noindex"> while the page is mounted.
+// Prerendering captures it, so the static HTML carries it too.
+function useNoIndex(enabled) {
+  useEffect(() => {
+    if (!enabled) return undefined
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [enabled])
+}
+
 function ProductRevenueMapPage() {
-  const page = content['product-revenue-map']
-  const {
-    metaTitle,
-    metaDescription,
-    hero,
-    diagnosis,
-    overview,
-    inside,
-    example,
-    deliverables,
-    process,
-    pricing,
-    honest,
-    whyMe,
-    fit,
-    faq = [],
-    closing,
-    body,
-  } = page
-  const prose = sectionsByHeading(body)
+  useNoIndex(content['product-revenue-map'].unlisted)
+  const { metaTitle, metaDescription, hero, steps, details, pricing, whyMe, faq = [], closing } =
+    content['product-revenue-map']
 
   usePageMeta({
     title: metaTitle,
@@ -122,12 +99,11 @@ function ProductRevenueMapPage() {
         url: `${SITE_URL}/product-revenue-map/`,
         provider: { '@type': 'Person', name: 'Miruna Popa', url: `${SITE_URL}/` },
         areaServed: 'Worldwide',
-        offers: pricing.tiers.map((tier) => ({
+        offers: {
           '@type': 'Offer',
-          name: tier.title,
-          price: tier.price.replace(/[^\d]/g, ''),
+          price: pricing.price.replace(/[^\d]/g, ''),
           priceCurrency: 'EUR',
-        })),
+        },
       },
       {
         '@context': 'https://schema.org',
@@ -163,73 +139,23 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 2. The diagnosis */}
-      <section className="section section-light">
-        <div className="container">
-          <SectionLabel>{diagnosis.label}</SectionLabel>
-          <Reveal as="h2" className="section-heading">
-            {diagnosis.title}
-          </Reveal>
-          <Reveal as="p" className="prm-lead">
-            {diagnosis.intro}
-          </Reveal>
-          <ul className="prm-checklist">
-            {diagnosis.items.map((line, i) => (
-              <Reveal as="li" key={line} delay={(i % 2) * 100}>
-                {line}
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 3. The map, in short */}
-      <section className="section section-light approach">
-        <div className="container">
-          <SectionLabel>{overview.label}</SectionLabel>
-          <div className="approach-grid">
-            <Reveal as="div" className="approach-main">
-              <h2 className="section-heading">{overview.title}</h2>
-              <div className="section-body">
-                <p>{overview.body}</p>
-              </div>
-            </Reveal>
-            <Reveal as="div" delay={100} className="approach-aside">
-              <ul className="approach-list">
-                {overview.items.map((item) => (
-                  <li key={item.title} className="approach-item">
-                    <Icon name={`icons/${item.icon}`} className="approach-item-icon" />
-                    <p>
-                      <strong>{item.title}</strong> {item.body}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <CtaButton location="overview" className="approach-btn" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. What's inside */}
+      {/* 2. How it works */}
       <section className="section section-light work-together prm-steps">
         <div className="container">
-          <SectionLabel>{inside.label}</SectionLabel>
+          <SectionLabel>{steps.label}</SectionLabel>
           <Reveal as="h2" className="section-heading center">
-            {inside.title}
+            {steps.title}
           </Reveal>
           <ol className="steps-grid">
-            {inside.items.map((step, i) => (
+            {steps.items.map((step, i) => (
               <Reveal as="li" key={step.title} delay={i * 100} className="step">
                 <div className="step-graphic" aria-hidden="true">
                   <span className="step-number">{i + 1}</span>
                   <Icon name={`icons/${step.icon}`} className="step-icon" />
                 </div>
-                <p className="prm-when">{step.kicker}</p>
                 <h3 className="step-title">{step.title}</h3>
                 <div className="step-body">
                   <p>{step.body}</p>
-                  <p className="prm-step-result">→ {step.result}</p>
                 </div>
               </Reveal>
             ))}
@@ -237,154 +163,74 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 5. Example */}
+      {/* 3. What you get / what I need */}
       <section className="section section-light">
         <div className="container">
-          <SectionLabel>{example.label}</SectionLabel>
-          <Reveal as="h2" className="section-heading">
-            {example.title}
-          </Reveal>
-          <Reveal as="div" delay={100}>
-            <p className="prm-lead prm-example-intro">{example.intro}</p>
-            <div className="prm-table-wrap">
-              <table className="prm-table">
-                <thead>
-                  <tr>
-                    {example.columns.map((col) => (
-                      <th key={col} scope="col">
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {example.rows.map((row, r) => (
-                    <tr key={row[0]} className={r === 0 ? 'prm-row-highlight' : ''}>
-                      {row.map((cell, c) => (
-                        <td key={c} data-label={example.columns[c]}>
-                          <span className="prm-cell">
-                            <Inline>{cell}</Inline>
-                          </span>
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="prm-punchline">{example.punchline}</p>
-            <p className="prm-small">{example.note}</p>
-          </Reveal>
+          <SectionLabel>{details.label}</SectionLabel>
+          <div className="prm-two-col">
+            <Reveal as="div" className="prm-card prm-card-strong">
+              <h2 className="prm-card-title">{details.getTitle}</h2>
+              <ul className="prm-list">
+                {details.get.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal as="div" delay={100} className="prm-card">
+              <h2 className="prm-card-title">{details.needTitle}</h2>
+              <ul className="prm-list">
+                {details.need.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <p className="prm-small prm-card-note">{details.needNote}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 6. What you get */}
-      <section className="section section-light">
-        <div className="container">
-          <SectionLabel>{deliverables.label}</SectionLabel>
-          <Reveal as="h2" className="section-heading">
-            {deliverables.title}
-          </Reveal>
-          <ul className="prm-deliverables">
-            {deliverables.items.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={(i % 2) * 100} className="approach-item">
-                <p>
-                  <strong>{item.title}</strong> {item.body}
-                </p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 7. How it works */}
-      <section className="section section-light">
-        <div className="container">
-          <SectionLabel>{process.label}</SectionLabel>
-          <Reveal as="h2" className="section-heading">
-            {process.title}
-          </Reveal>
-          <Reveal as="div" className="prm-card prm-before">
-            <h3 className="prm-card-title">{process.before.title}</h3>
-            <div className="prm-two-col">
-              <div>
-                <p className="prm-when">You</p>
-                <p>{process.before.you}</p>
-              </div>
-              <div>
-                <p className="prm-when">Me</p>
-                <p>{process.before.me}</p>
-              </div>
-            </div>
-          </Reveal>
-          <ol className="prm-timeline">
-            {process.days.map((item, i) => (
-              <Reveal as="li" key={item.when} delay={i * 100} className="prm-timeline-item">
-                <p className="prm-when">{item.when}</p>
-                <h3 className="step-title">{item.title}</h3>
-                <p>{item.body}</p>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal as="p" className="prm-small">
-            {process.time}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 8. Price */}
+      {/* 4. Price */}
       <section className="section section-accent zigzag-top services prm-pricing">
         <div className="container">
-          <Reveal as="div" className="services-intro">
-            <h2 className="section-heading center">{pricing.title}</h2>
-            <div className="section-body">
-              <p>{pricing.body}</p>
-            </div>
+          <Reveal as="h2" className="section-heading center">
+            {pricing.title}
           </Reveal>
-          <div className="tiers prm-tiers">
-            {pricing.tiers.map((tier, i) => (
-              <Reveal as="article" key={tier.title} delay={i * 100} className="tier">
-                <header className="tier-header">
-                  <h3 className="tier-title">{tier.title}</h3>
-                  <p className="prm-price">{tier.price}</p>
-                </header>
-                <ul className="tier-items">
-                  {tier.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
+          <div className="prm-price-row">
+            <Reveal as="article" className="tier prm-price-card">
+              <header className="tier-header">
+                <p className="prm-price">{pricing.price}</p>
+              </header>
+              <ul className="tier-items">
+                {pricing.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal as="div" delay={100} className="prm-promises">
+              {pricing.promises.map((promise) => (
+                <p key={promise.title}>
+                  <strong>{promise.title}</strong> {promise.body}
+                </p>
+              ))}
+              <p className="prm-promise-note">{pricing.note}</p>
+              <CtaButton location="pricing" className="btn-accent-2" />
+            </Reveal>
           </div>
-          <Reveal as="div" className="prm-pricing-foot">
-            <p>{pricing.note}</p>
-            <CtaButton location="pricing" className="btn-accent-2" />
-          </Reveal>
         </div>
       </section>
 
-      {/* 9. The honest part */}
+      {/* 5. Why me */}
       <section className="section section-light prm-after-accent">
-        <div className="container">
-          <SectionLabel>{honest.label}</SectionLabel>
-          <Reveal as="div" className="prm-narrow">
-            <h2 className="section-heading">{honest.title}</h2>
-            <div className="section-body">
-              <ReactMarkdown>{prose['The honest part']}</ReactMarkdown>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 10. Why me */}
-      <section className="section section-light">
         <div className="container">
           <SectionLabel>{whyMe.label}</SectionLabel>
           <Reveal as="div" className="prm-narrow">
             <h2 className="section-heading">{whyMe.title}</h2>
-            <div className="section-body">
-              <p>{whyMe.body}</p>
-            </div>
+            <p className="prm-lead">{whyMe.body}</p>
+            <ul className="prm-list prm-proof">
+              {whyMe.proof.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </Reveal>
           <ul className="experience-logos prm-logos">
             {whyMe.logos.map((name, i) => (
@@ -427,33 +273,8 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 11. Is it for you? */}
+      {/* 6. Questions */}
       <section className="section section-light prm-after-accent">
-        <div className="container">
-          <SectionLabel>{fit.label}</SectionLabel>
-          <div className="prm-two-col">
-            <Reveal as="div" className="prm-card prm-card-strong">
-              <h3 className="prm-card-title">{fit.yesTitle}</h3>
-              <ul className="prm-list">
-                {fit.yes.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal as="div" delay={100} className="prm-card">
-              <h3 className="prm-card-title">{fit.noTitle}</h3>
-              <ul className="prm-list prm-list-no">
-                {fit.no.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 12. Questions */}
-      <section className="section section-light">
         <div className="container">
           <SectionLabel>FAQ</SectionLabel>
           <Reveal as="div" className="faq">
@@ -467,7 +288,7 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 13. Last call to action */}
+      {/* 7. Last call to action */}
       <section className="section book-call-band prm-closing">
         <Reveal as="div" className="container book-call-band-inner">
           <p className="book-call-eyebrow">{closing.eyebrow}</p>
