@@ -3,9 +3,11 @@ import content from '../lib/content.js'
 import Reveal from './Reveal.jsx'
 import SectionLabel from './SectionLabel.jsx'
 import Icon from './Icon.jsx'
+import ComingSoon from './ComingSoon.jsx'
 
 export default function Approach() {
-  const { label, title, body, tagline, listTitle, items = [], cta, ctaLink } = content.approach
+  const { comingSoon, label, title, body, tagline, listTitle, items = [], cta, ctaLink } = content.approach
+  if (comingSoon) return <ComingSoon />
 
   return (
     <section id="approach" className="section section-light approach">

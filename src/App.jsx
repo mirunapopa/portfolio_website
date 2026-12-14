@@ -11,6 +11,7 @@ import Writing from './pages/Writing.jsx'
 import WritingPost from './pages/WritingPost.jsx'
 import Datenschutzerklarung from './pages/Datenschutzerklarung.jsx'
 import Impressum from './pages/Impressum.jsx'
+import ProductRevenueMap from './pages/ProductRevenueMap.jsx'
 
 // Colour panel for trying out schemes locally. Only loaded by `npm run dev`;
 // the production build strips it out entirely.
@@ -31,6 +32,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutMe />} />
+        <Route path="/product-revenue-map" element={<ProductRevenueMap />} />
         <Route path="/services" element={<Navigate to="/about/" replace />} />
         <Route path="/newsletter" element={<Writing />} />
         <Route path="/newsletter/:slug" element={<WritingPost />} />

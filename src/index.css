@@ -1552,3 +1552,460 @@ strong {
     justify-content: center;
   }
 }
+
+/* ------------------------------------------------------------------
+   Product Revenue Map page (/product-revenue-map). Reuses the Home
+   blocks (steps, tiers, testimonials, FAQ); these are the extras.
+   ------------------------------------------------------------------ */
+.prm-hero {
+  padding-top: 70px;
+}
+
+.prm-hero-title {
+  max-width: 1000px;
+  margin-bottom: 40px;
+}
+
+.prm-hero-body {
+  max-width: 760px;
+}
+
+.prm-lead {
+  font-size: var(--text-lg);
+  line-height: 1.47;
+  margin: 0 0 20px;
+}
+
+.prm-hero-note {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.525rem);
+  color: var(--color-accent-2);
+  margin: 0 0 48px;
+}
+
+.prm-hero-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.prm-cta-note {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  max-width: 300px;
+}
+
+.prm-narrow {
+  max-width: 760px;
+}
+
+.prm-narrow .approach-tagline {
+  margin-top: 40px;
+}
+
+.prm-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 33px;
+}
+
+.prm-card {
+  border: 1px solid var(--color-text);
+  padding: 32px 32px 36px;
+}
+
+.prm-card-strong {
+  border: 2px solid var(--color-accent);
+}
+
+.prm-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.525rem;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 28px;
+}
+
+.prm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.prm-list li {
+  position: relative;
+  padding-left: 30px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.prm-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent-2);
+  font-weight: 700;
+}
+
+.prm-list-no li::before {
+  content: '×';
+  color: var(--color-text);
+}
+
+.prm-steps {
+  padding-bottom: 96px;
+}
+
+.prm-steps .steps-grid {
+  margin-top: 56px;
+  text-align: left;
+}
+
+.prm-steps .step-graphic {
+  display: flex;
+}
+
+.prm-step-result {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.prm-example-intro {
+  max-width: 760px;
+}
+
+.prm-table-wrap {
+  overflow-x: auto;
+  margin: 32px 0;
+}
+
+.prm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.prm-table th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0 16px 14px 0;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.prm-table td {
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--color-text);
+  vertical-align: top;
+}
+
+.prm-table td:nth-child(3),
+.prm-table td:nth-child(4),
+.prm-table td:nth-child(6),
+.prm-table th:nth-child(3),
+.prm-table th:nth-child(4),
+.prm-table th:nth-child(6) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.prm-table td:first-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-accent-2);
+}
+
+.prm-table td:nth-child(2) {
+  font-weight: 700;
+}
+
+.prm-table td:nth-child(5) {
+  max-width: 380px;
+}
+
+.prm-table td:last-child {
+  font-weight: 700;
+}
+
+.prm-row-highlight td {
+  background: rgba(226, 101, 60, 0.12);
+}
+
+.prm-row-highlight td:last-child {
+  color: var(--color-accent-2);
+}
+
+.prm-punchline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.525rem);
+  line-height: 1.3;
+  color: var(--color-accent-2);
+  max-width: 820px;
+  margin: 0 0 16px;
+}
+
+.prm-small {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.8;
+  margin: 0;
+  max-width: 760px;
+}
+
+.prm-deliverables {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 33px;
+}
+
+.prm-deliverables .approach-item {
+  padding: 22px 28px;
+}
+
+.prm-deliverables .approach-item p {
+  font-size: 1.1rem;
+}
+
+.prm-deliverables .approach-item strong {
+  display: inline;
+}
+
+.prm-timeline {
+  list-style: none;
+  margin: 56px 0 32px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 33px;
+  counter-reset: none;
+}
+
+.prm-timeline-item {
+  border-top: 2px solid var(--color-accent);
+  padding-top: 20px;
+}
+
+.prm-timeline-item p {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.prm-when {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+  margin: 0 0 8px;
+}
+
+.prm-checklist {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 33px;
+}
+
+.prm-checklist li {
+  position: relative;
+  border: 1px solid var(--color-text);
+  padding: 20px 24px 20px 64px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* Empty tick box: the reader ticks it in their head. */
+.prm-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 22px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-accent-2);
+}
+
+.prm-before p {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.prm-needs {
+  max-width: 820px;
+}
+
+.prm-needs .approach-list-title {
+  margin-bottom: 28px;
+}
+
+.prm-needs .prm-list {
+  margin-bottom: 24px;
+}
+
+.prm-tiers {
+  grid-template-columns: repeat(2, minmax(0, 420px));
+}
+
+.prm-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.6rem + 2.5vw, 3.5rem);
+  line-height: 1;
+  color: var(--color-accent-2);
+  margin: 0;
+}
+
+.prm-pricing .services-intro {
+  margin-bottom: 72px;
+}
+
+.prm-pricing-foot {
+  max-width: 760px;
+  margin: 64px auto 0;
+  text-align: center;
+}
+
+.prm-pricing-foot p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  margin: 0 0 40px;
+}
+
+.prm-after-accent {
+  padding-top: 96px;
+}
+
+.prm-logos {
+  margin: 72px 0 0;
+}
+
+.prm-testimonials-note {
+  text-align: center;
+  max-width: 640px;
+  margin: 56px auto 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.prm-closing {
+  padding-top: 96px;
+}
+
+@media (max-width: 860px) {
+  .prm-hero {
+    padding-top: 44.8px;
+  }
+
+  .prm-two-col,
+  .prm-checklist,
+  .prm-deliverables,
+  .prm-timeline,
+  .prm-tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .prm-steps .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prm-after-accent,
+  .prm-closing {
+    padding-top: 64px;
+  }
+
+  .prm-logos {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Table becomes one card per row. */
+  .prm-table thead {
+    display: none;
+  }
+
+  .prm-table tr {
+    display: block;
+    border-top: 2px solid var(--color-text);
+    padding: 12px 0;
+  }
+
+  .prm-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border: none;
+    padding: 6px 8px;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .prm-table td:first-child,
+  .prm-table td:nth-child(2) {
+    text-align: left;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .prm-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    text-align: left;
+    flex-shrink: 0;
+    max-width: 45%;
+  }
+
+  .prm-table td:first-child::before,
+  .prm-table td:nth-child(2)::before {
+    display: none;
+  }
+
+  /* The idea is a sentence: label above, text underneath. */
+  .prm-table td:nth-child(5) {
+    display: block;
+    text-align: left;
+    max-width: none;
+  }
+
+  .prm-table td:nth-child(5)::before {
+    display: block;
+    max-width: none;
+    margin-bottom: 4px;
+  }
+}
+
+/* Coming soon teaser (homepage section + /product-revenue-map) */
+.coming-soon-inner {
+  text-align: center;
+  padding: 32px 0 16px;
+}
+
+.coming-soon-body {
+  margin: 0;
+}
+
+.coming-soon-page {
+  padding-top: 70px;
+  min-height: 50vh;
+}
