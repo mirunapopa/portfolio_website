@@ -7,7 +7,11 @@ function setMetaContent(selector, content) {
   if (el) el.setAttribute('content', content)
 }
 
-export default function usePageMeta({ title, description, path = '/', jsonLd }) {
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
+
+// image: optional link-preview picture (a path in public/, e.g. '/og-x.jpg').
+// Pages without one use the site-wide og-image.jpg.
+export default function usePageMeta({ title, description, path = '/', jsonLd, image }) {
   useEffect(() => {
     const previousTitle = document.title
     const url = `${SITE_URL}${path}`
@@ -19,6 +23,9 @@ export default function usePageMeta({ title, description, path = '/', jsonLd }) 
     setMetaContent('meta[property="og:url"]', url)
     setMetaContent('meta[name="twitter:title"]', title)
     setMetaContent('meta[name="twitter:description"]', description)
+    const imageUrl = image ? `${SITE_URL}${image}` : DEFAULT_IMAGE
+    setMetaContent('meta[property="og:image"]', imageUrl)
+    setMetaContent('meta[name="twitter:image"]', imageUrl)
 
     const canonical = document.querySelector('link[rel="canonical"]')
     const previousCanonical = canonical?.getAttribute('href')
@@ -36,6 +43,8 @@ export default function usePageMeta({ title, description, path = '/', jsonLd }) 
       document.title = previousTitle
       if (canonical && previousCanonical) canonical.setAttribute('href', previousCanonical)
       script?.remove()
+      setMetaContent('meta[property="og:image"]', DEFAULT_IMAGE)
+      setMetaContent('meta[name="twitter:image"]', DEFAULT_IMAGE)
     }
-  }, [title, description, path, jsonLd])
+  }, [title, description, path, jsonLd, image])
 }
