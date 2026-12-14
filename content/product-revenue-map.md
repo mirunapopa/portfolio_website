@@ -85,7 +85,6 @@ whyMe:
       role: "Business Performance Manager, King"
       image: "baptiste-robbes.jpg"
       quote: "What stood out to me most was her ability to turn complex business problems or product questions into hypothesis driven test plans."
-  note: "My freelance practice is new, so these come from people I worked with inside product teams. No client logos yet, and I won't invent any."
 
 faq:
   - question: "Who is this for?"

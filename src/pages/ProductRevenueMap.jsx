@@ -268,9 +268,11 @@ function ProductRevenueMapPage() {
               )
             })}
           </div>
-          <Reveal as="p" className="prm-testimonials-note">
-            {whyMe.note}
-          </Reveal>
+          {whyMe.note && (
+            <Reveal as="p" className="prm-testimonials-note">
+              {whyMe.note}
+            </Reveal>
+          )}
         </div>
       </section>
 
