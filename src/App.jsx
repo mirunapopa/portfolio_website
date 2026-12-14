@@ -1,4 +1,3 @@
-import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { CookieConsentProvider } from './lib/CookieConsentContext.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
@@ -12,12 +11,6 @@ import WritingPost from './pages/WritingPost.jsx'
 import Datenschutzerklarung from './pages/Datenschutzerklarung.jsx'
 import Impressum from './pages/Impressum.jsx'
 import ProductRevenueMap from './pages/ProductRevenueMap.jsx'
-
-// Colour panel for trying out schemes locally. Only loaded by `npm run dev`;
-// the production build strips it out entirely.
-const ColorPanel = import.meta.env.DEV
-  ? lazy(() => import('./components/ColorPanel.jsx'))
-  : null
 
 function RedirectToNewsletterPost() {
   const { slug } = useParams()
@@ -43,11 +36,6 @@ export default function App() {
       </Routes>
       <CookieBanner />
       <CookiePreferencesButton />
-      {ColorPanel && (
-        <Suspense fallback={null}>
-          <ColorPanel />
-        </Suspense>
-      )}
     </CookieConsentProvider>
   )
 }
