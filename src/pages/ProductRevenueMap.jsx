@@ -83,7 +83,10 @@ function useNoIndex(enabled) {
 
 function ProductRevenueMapPage() {
   useNoIndex(content['product-revenue-map'].unlisted)
-  const { metaTitle, metaDescription, metaImage, hero, steps, details, pricing, whyMe, faq = [], closing } =
+  const {
+    metaTitle, metaDescription, metaImage, hero, whyMe, problem, steps, deliverables, details, pricing,
+    faq = [], closing,
+  } =
     content['product-revenue-map']
 
   usePageMeta({
@@ -140,7 +143,48 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 2. How it works */}
+      {/* 2. Why me: the proof right after the hero */}
+      <section className="section section-light">
+        <div className="container">
+          <SectionLabel>{whyMe.label}</SectionLabel>
+          <Reveal as="div" className="prm-narrow">
+            <h2 className="section-heading">{whyMe.title}</h2>
+            <p className="prm-lead">{whyMe.body}</p>
+            <ul className="prm-list prm-proof">
+              {whyMe.proof.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <ul className="experience-logos prm-logos">
+            {whyMe.logos.map((name, i) => (
+              <Reveal as="li" key={name} delay={i * 80} className={`experience-logo experience-logo-${LOGOS[name]}`}>
+                <Icon name={`logos/${LOGOS[name]}`} label={name} />
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 4. The problem */}
+      <section className="section section-light">
+        <div className="container">
+          <SectionLabel>{problem.label}</SectionLabel>
+          <Reveal as="h2" className="section-heading">
+            {problem.title}
+          </Reveal>
+          <div className="prm-three-col">
+            {problem.items.map((item, i) => (
+              <Reveal as="div" key={item.title} delay={i * 100} className="prm-card">
+                <h3 className="prm-card-title">{item.title}</h3>
+                <p className="prm-card-body">{item.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. How it works */}
       <section className="section section-light work-together prm-steps">
         <div className="container">
           <SectionLabel>{steps.label}</SectionLabel>
@@ -164,12 +208,35 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 3. What you get / what I need */}
+      {/* 6. What you get: the map and the 90-day plan */}
+      <section className="section section-light">
+        <div className="container">
+          <SectionLabel>{deliverables.label}</SectionLabel>
+          <Reveal as="h2" className="section-heading">
+            {deliverables.title}
+          </Reveal>
+          <div className="prm-two-col">
+            {[deliverables.map, deliverables.plan].map((block, i) => (
+              <Reveal as="div" key={block.title} delay={i * 100} className="prm-card prm-card-strong">
+                <h3 className="prm-card-title">{block.title}</h3>
+                <p className="prm-card-body">{block.body}</p>
+                <ul className="prm-list">
+                  {block.items.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Also included / what I need */}
       <section className="section section-light">
         <div className="container">
           <SectionLabel>{details.label}</SectionLabel>
           <div className="prm-two-col">
-            <Reveal as="div" className="prm-card prm-card-strong">
+            <Reveal as="div" className="prm-card">
               <h2 className="prm-card-title">{details.getTitle}</h2>
               <ul className="prm-list">
                 {details.get.map((line) => (
@@ -190,59 +257,7 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 4. Price */}
-      <section className="section section-accent zigzag-top services prm-pricing">
-        <div className="container">
-          <Reveal as="h2" className="section-heading center">
-            {pricing.title}
-          </Reveal>
-          <div className="prm-price-row">
-            <Reveal as="article" className="tier prm-price-card">
-              <header className="tier-header">
-                <p className="prm-price">{pricing.price}</p>
-              </header>
-              <ul className="tier-items">
-                {pricing.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal as="div" delay={100} className="prm-promises">
-              {pricing.promises.map((promise) => (
-                <p key={promise.title}>
-                  <strong>{promise.title}</strong> {promise.body}
-                </p>
-              ))}
-              <p className="prm-promise-note">{pricing.note}</p>
-              <CtaButton location="pricing" className="btn-accent-2" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Why me */}
-      <section className="section section-light prm-after-accent">
-        <div className="container">
-          <SectionLabel>{whyMe.label}</SectionLabel>
-          <Reveal as="div" className="prm-narrow">
-            <h2 className="section-heading">{whyMe.title}</h2>
-            <p className="prm-lead">{whyMe.body}</p>
-            <ul className="prm-list prm-proof">
-              {whyMe.proof.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <ul className="experience-logos prm-logos">
-            {whyMe.logos.map((name, i) => (
-              <Reveal as="li" key={name} delay={i * 80} className={`experience-logo experience-logo-${LOGOS[name]}`}>
-                <Icon name={`logos/${LOGOS[name]}`} label={name} />
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
+      {/* 7b. Testimonials, right before the price */}
       <section className="section section-accent zigzag-top testimonials">
         <div className="container">
           <div className="testimonials-grid">
@@ -276,7 +291,37 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 6. Questions */}
+      {/* 8. Price */}
+      <section className="section section-accent zigzag-top services prm-pricing">
+        <div className="container">
+          <Reveal as="h2" className="section-heading center">
+            {pricing.title}
+          </Reveal>
+          <div className="prm-price-row">
+            <Reveal as="article" className="tier prm-price-card">
+              <header className="tier-header">
+                <p className="prm-price">{pricing.price}</p>
+              </header>
+              <ul className="tier-items">
+                {pricing.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal as="div" delay={100} className="prm-promises">
+              {pricing.promises.map((promise) => (
+                <p key={promise.title}>
+                  <strong>{promise.title}</strong> {promise.body}
+                </p>
+              ))}
+              <p className="prm-promise-note">{pricing.note}</p>
+              <CtaButton location="pricing" className="btn-accent-2" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Questions */}
       <section className="section section-light prm-after-accent">
         <div className="container">
           <SectionLabel>FAQ</SectionLabel>
@@ -291,7 +336,7 @@ function ProductRevenueMapPage() {
         </div>
       </section>
 
-      {/* 7. Last call to action */}
+      {/* 10. Last call to action */}
       <section className="section book-call-band prm-closing">
         <Reveal as="div" className="container book-call-band-inner">
           <p className="book-call-eyebrow">{closing.eyebrow}</p>
