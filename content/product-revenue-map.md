@@ -8,6 +8,8 @@ comingSoon: false
 unlisted: true
 
 metaTitle: "The Product Revenue Map | Miruna Popa"
+# Link-preview picture, 1200 x 628, in public/.
+metaImage: "/og-product-revenue-map.jpg"
 metaDescription: "For founders of apps, games and subscription products. In one week, see which of your recent changes paid off, where you lose paying users, and the next 2 to 3 experiments to close the biggest gap."
 
 cta: "Free Action Plan Call"

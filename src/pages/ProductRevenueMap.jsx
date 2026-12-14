@@ -83,13 +83,14 @@ function useNoIndex(enabled) {
 
 function ProductRevenueMapPage() {
   useNoIndex(content['product-revenue-map'].unlisted)
-  const { metaTitle, metaDescription, hero, steps, details, pricing, whyMe, faq = [], closing } =
+  const { metaTitle, metaDescription, metaImage, hero, steps, details, pricing, whyMe, faq = [], closing } =
     content['product-revenue-map']
 
   usePageMeta({
     title: metaTitle,
     description: metaDescription,
     path: '/product-revenue-map/',
+    image: metaImage,
     jsonLd: [
       {
         '@context': 'https://schema.org',
