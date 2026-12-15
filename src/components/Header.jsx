@@ -4,7 +4,8 @@ import content from '../lib/content.js'
 import logoLetters from '../assets/logo-letters.png'
 import { analytics } from '../lib/analytics.js'
 
-export default function Header() {
+// hideCta: leave out the header button (pages that carry their own booking link).
+export default function Header({ hideCta = false }) {
   const { name, tagline, nav = [], cta, ctaLink } = content.site
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -45,18 +46,20 @@ export default function Header() {
               </Link>
             ))}
           </div>
-          <a
-            href={ctaLink}
-            target="_blank"
-            rel="noreferrer"
-            className="btn"
-            onClick={() => {
-              setMenuOpen(false)
-              analytics.ctaClicked({ location: 'header' })
-            }}
-          >
-            {cta}
-          </a>
+          {!hideCta && (
+            <a
+              href={ctaLink}
+              target="_blank"
+              rel="noreferrer"
+              className="btn"
+              onClick={() => {
+                setMenuOpen(false)
+                analytics.ctaClicked({ location: 'header' })
+              }}
+            >
+              {cta}
+            </a>
+          )}
         </nav>
       </div>
     </header>

@@ -11,6 +11,7 @@ import WritingPost from './pages/WritingPost.jsx'
 import Datenschutzerklarung from './pages/Datenschutzerklarung.jsx'
 import Impressum from './pages/Impressum.jsx'
 import ProductRevenueMap from './pages/ProductRevenueMap.jsx'
+import RevenueMapCall from './pages/RevenueMapCall.jsx'
 
 function RedirectToNewsletterPost() {
   const { slug } = useParams()
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutMe />} />
         <Route path="/product-revenue-map" element={<ProductRevenueMap />} />
+        <Route path="/revenue-map-call" element={<RevenueMapCall />} />
         <Route path="/services" element={<Navigate to="/about/" replace />} />
         <Route path="/newsletter" element={<Writing />} />
         <Route path="/newsletter/:slug" element={<WritingPost />} />

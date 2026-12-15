@@ -23,6 +23,7 @@ const routes = [
   '/',
   '/about',
   '/product-revenue-map',
+  '/revenue-map-call',
   '/newsletter',
   '/impressum',
   '/datenschutzerklarung',
@@ -103,12 +104,13 @@ for (const [from, to] of legacyRedirects) {
 // that just got prerendered — keeps it accurate on every build.
 // Prerendered (so a shared link gets a real page), but kept out of the
 // sitemap while unlisted: true in content/product-revenue-map.md.
-const UNLISTED = ['/product-revenue-map']
+const UNLISTED = ['/product-revenue-map', '/revenue-map-call']
 
 const PRIORITY = {
   '/': '1.0',
   '/about': '0.8',
   '/product-revenue-map': '0.9',
+  '/revenue-map-call': '0.9',
   '/newsletter': '0.7',
   '/impressum': '0.1',
   '/datenschutzerklarung': '0.1',
