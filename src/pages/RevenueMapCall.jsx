@@ -107,30 +107,7 @@ export default function RevenueMapCall() {
         </div>
       </section>
 
-      {/* 2. The proof */}
-      <section data-track-section="proof" className="section section-light">
-        <div className="container">
-          <SectionLabel>{whyMe.label}</SectionLabel>
-          <Reveal as="div" className="prm-narrow">
-            <h2 className="section-heading">{whyMe.title}</h2>
-            <p className="prm-lead">{whyMe.body}</p>
-            <ul className="prm-list prm-proof">
-              {whyMe.proof.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <ul className="experience-logos prm-logos">
-            {whyMe.logos.map((name, i) => (
-              <Reveal as="li" key={name} delay={i * 80} className={`experience-logo experience-logo-${LOGOS[name]}`}>
-                <Icon name={`logos/${LOGOS[name]}`} label={name} />
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 3. The problem */}
+      {/* 2. The problem */}
       <section data-track-section="problem" className="section section-light">
         <div className="container">
           <SectionLabel>{problem.label}</SectionLabel>
@@ -148,7 +125,7 @@ export default function RevenueMapCall() {
         </div>
       </section>
 
-      {/* 4. What they leave the call with */}
+      {/* 3. What they leave the call with */}
       <section data-track-section="leave-with" className="section section-light">
         <div className="container">
           <SectionLabel>{leaveWith.label}</SectionLabel>
@@ -172,13 +149,36 @@ export default function RevenueMapCall() {
         </div>
       </section>
 
-      {/* 5. Who it's for */}
+      {/* 4. Who it's for */}
       <section data-track-section="fit" className="section section-light rmc-fit-section">
         <div className="container">
           <SectionLabel>{fit.label}</SectionLabel>
           <Reveal as="p" className="rmc-fit">
             {fit.text}
           </Reveal>
+        </div>
+      </section>
+
+      {/* 5. The proof */}
+      <section data-track-section="proof" className="section section-light">
+        <div className="container">
+          <SectionLabel>{whyMe.label}</SectionLabel>
+          <Reveal as="div" className="prm-narrow">
+            <h2 className="section-heading">{whyMe.title}</h2>
+            <p className="prm-lead">{whyMe.body}</p>
+            <ul className="prm-list prm-proof">
+              {whyMe.proof.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <ul className="experience-logos prm-logos">
+            {whyMe.logos.map((name, i) => (
+              <Reveal as="li" key={name} delay={i * 80} className={`experience-logo experience-logo-${LOGOS[name]}`}>
+                <Icon name={`logos/${LOGOS[name]}`} label={name} />
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 

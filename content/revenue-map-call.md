@@ -32,9 +32,9 @@ problem:
   title: "Sound familiar?"
   items:
     - title: "Nobody can say what paid off"
-      body: "You shipped and tested a lot this year. Ask which of it made money, and the room goes quiet."
-    - title: "Revenue is flat, and everyone has a reason"
-      body: "The total moves for ten reasons at once, so every explanation sounds right and none gets checked."
+      body: "You shipped 10 features this year. Ask which ones made money, and the room goes quiet."
+    - title: "Revenue dipped, and everyone has a reason"
+      body: "Revenue dipped in January. Product blames the new onboarding, marketing blames the iOS update, finance says it's the post-holiday slump. All three sound right, and nobody checks."
     - title: "The next bet gets picked on feel"
       body: "Every planning meeting starts with the same argument about what worked. Another quarter goes by before anyone sees it didn't help."
 
