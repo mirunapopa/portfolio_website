@@ -495,7 +495,7 @@ closing:
 unlisted: true
 
 metaTitle: "The Revenue Map Call | Miruna Popa"
-metaImage: "/og-product-revenue-map.jpg"
+metaImage: "/og-revenue-map-call.jpg"
 metaDescription: "A 1-hour call for founders of apps, games and subscription products. You leave with the revenue gap I'd look at first, and your next step. Normally €250, free while I build this: 5 seats only."
 
 cta: "Book your call"
