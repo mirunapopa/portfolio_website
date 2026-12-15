@@ -6,7 +6,7 @@ import SectionLabel from '../components/SectionLabel.jsx'
 import Icon from '../components/Icon.jsx'
 import content from '../lib/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
-import { analytics } from '../lib/analytics.js'
+import { analytics, bookingUrl } from '../lib/analytics.js'
 
 // The Revenue Map Call: the Action Plan Call page. Built from the Product
 // Revenue Map page and reuses its prm-* styles. Text lives in
@@ -38,7 +38,7 @@ function BookButton({ location, className = '' }) {
   const { cta, ctaLink } = content['revenue-map-call']
   return (
     <a
-      href={ctaLink}
+      href={bookingUrl(ctaLink, { campaign: 'revenue-map-call', content: location })}
       target="_blank"
       rel="noreferrer"
       className={`btn btn-lg ${className}`}
@@ -91,7 +91,7 @@ export default function RevenueMapCall() {
       <Header hideCta />
 
       {/* 1. Top of the page */}
-      <section className="section section-light prm-hero">
+      <section data-track-section="hero" className="section section-light prm-hero">
         <div className="container">
           <SectionLabel>{hero.label}</SectionLabel>
           <Reveal as="h1" className="section-heading prm-hero-title">
@@ -108,7 +108,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 2. The proof */}
-      <section className="section section-light">
+      <section data-track-section="proof" className="section section-light">
         <div className="container">
           <SectionLabel>{whyMe.label}</SectionLabel>
           <Reveal as="div" className="prm-narrow">
@@ -131,7 +131,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 3. The problem */}
-      <section className="section section-light">
+      <section data-track-section="problem" className="section section-light">
         <div className="container">
           <SectionLabel>{problem.label}</SectionLabel>
           <Reveal as="h2" className="section-heading">
@@ -149,7 +149,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 4. What they leave the call with */}
-      <section className="section section-light">
+      <section data-track-section="leave-with" className="section section-light">
         <div className="container">
           <SectionLabel>{leaveWith.label}</SectionLabel>
           <Reveal as="h2" className="section-heading">
@@ -173,7 +173,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 5. Who it's for */}
-      <section className="section section-light rmc-fit-section">
+      <section data-track-section="fit" className="section section-light rmc-fit-section">
         <div className="container">
           <SectionLabel>{fit.label}</SectionLabel>
           <Reveal as="p" className="rmc-fit">
@@ -183,7 +183,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 6. Testimonials */}
-      <section className="section section-accent zigzag-top testimonials">
+      <section data-track-section="testimonials" className="section section-accent zigzag-top testimonials">
         <div className="container">
           <div className="testimonials-grid">
             {testimonials.map((item, i) => {
@@ -208,7 +208,7 @@ export default function RevenueMapCall() {
       </section>
 
       {/* 7. Price and the booking link */}
-      <section className="section section-accent services rmc-booking">
+      <section data-track-section="booking" className="section section-accent services rmc-booking">
         <div className="container">
           <Reveal as="h2" className="section-heading center">
             {booking.title}

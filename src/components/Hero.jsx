@@ -1,19 +1,19 @@
 import content from '../lib/content.js'
 import heroImg from '../assets/hero-portrait.webp'
-import { analytics } from '../lib/analytics.js'
+import { analytics, bookingUrl } from '../lib/analytics.js'
 
 export default function Hero() {
   const { greeting, cta, ctaLink, body } = content.hero
   const { name } = content.site
 
   return (
-    <section id="top" className="hero">
+    <section id="top" data-track-section="hero" className="hero">
       <div className="container hero-container">
         <div className="hero-content">
           <h1 className="section-heading hero-heading">{greeting}</h1>
           <p className="hero-body">{body}</p>
           <a
-            href={ctaLink}
+            href={bookingUrl(ctaLink, { campaign: 'home', content: 'hero' })}
             target="_blank"
             rel="noreferrer"
             className="btn hero-btn"

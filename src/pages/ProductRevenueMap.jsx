@@ -7,7 +7,7 @@ import Icon from '../components/Icon.jsx'
 import ComingSoon from '../components/ComingSoon.jsx'
 import content from '../lib/content.js'
 import usePageMeta from '../hooks/usePageMeta.js'
-import { analytics } from '../lib/analytics.js'
+import { analytics, bookingUrl } from '../lib/analytics.js'
 
 const SITE_URL = 'https://mirunapopa.com'
 
@@ -33,7 +33,7 @@ function CtaButton({ location, className = '' }) {
   const { cta, ctaLink } = content['product-revenue-map']
   return (
     <a
-      href={ctaLink}
+      href={bookingUrl(ctaLink, { campaign: 'product-revenue-map', content: location })}
       target="_blank"
       rel="noreferrer"
       className={`btn btn-lg ${className}`}
@@ -126,7 +126,7 @@ function ProductRevenueMapPage() {
       <Header />
 
       {/* 1. Top of the page */}
-      <section className="section section-light prm-hero">
+      <section data-track-section="hero" className="section section-light prm-hero">
         <div className="container">
           <SectionLabel>{hero.label}</SectionLabel>
           <Reveal as="h1" className="section-heading prm-hero-title">
@@ -144,7 +144,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 2. Why me: the proof right after the hero */}
-      <section className="section section-light">
+      <section data-track-section="proof" className="section section-light">
         <div className="container">
           <SectionLabel>{whyMe.label}</SectionLabel>
           <Reveal as="div" className="prm-narrow">
@@ -167,7 +167,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 4. The problem */}
-      <section className="section section-light">
+      <section data-track-section="problem" className="section section-light">
         <div className="container">
           <SectionLabel>{problem.label}</SectionLabel>
           <Reveal as="h2" className="section-heading">
@@ -185,7 +185,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 5. How it works */}
-      <section className="section section-light work-together prm-steps">
+      <section data-track-section="steps" className="section section-light work-together prm-steps">
         <div className="container">
           <SectionLabel>{steps.label}</SectionLabel>
           <Reveal as="h2" className="section-heading center">
@@ -209,7 +209,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 6. What you get: the map and the 90-day plan */}
-      <section className="section section-light">
+      <section data-track-section="what-you-get" className="section section-light">
         <div className="container">
           <SectionLabel>{deliverables.label}</SectionLabel>
           <Reveal as="h2" className="section-heading">
@@ -232,7 +232,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 7. Also included / what I need */}
-      <section className="section section-light">
+      <section data-track-section="details" className="section section-light">
         <div className="container">
           <SectionLabel>{details.label}</SectionLabel>
           <div className="prm-two-col">
@@ -258,7 +258,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 7b. Testimonials, right before the price */}
-      <section className="section section-accent zigzag-top testimonials">
+      <section data-track-section="testimonials" className="section section-accent zigzag-top testimonials">
         <div className="container">
           <div className="testimonials-grid">
             {whyMe.testimonials.map((item, i) => {
@@ -292,7 +292,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 8. Price */}
-      <section className="section section-accent zigzag-top services prm-pricing">
+      <section data-track-section="pricing" className="section section-accent zigzag-top services prm-pricing">
         <div className="container">
           <Reveal as="h2" className="section-heading center">
             {pricing.title}
@@ -322,7 +322,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 9. Questions */}
-      <section className="section section-light prm-after-accent">
+      <section data-track-section="faq" className="section section-light prm-after-accent">
         <div className="container">
           <SectionLabel>FAQ</SectionLabel>
           <Reveal as="div" className="faq">
@@ -337,7 +337,7 @@ function ProductRevenueMapPage() {
       </section>
 
       {/* 10. Last call to action */}
-      <section className="section book-call-band prm-closing">
+      <section data-track-section="closing" className="section book-call-band prm-closing">
         <Reveal as="div" className="container book-call-band-inner">
           <p className="book-call-eyebrow">{closing.eyebrow}</p>
           <p className="book-call-text">{closing.text}</p>

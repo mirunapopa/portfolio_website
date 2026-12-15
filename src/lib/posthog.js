@@ -33,6 +33,10 @@ if (!posthogKey || !posthogHost) {
     // default pageview autocapture doesn't detect on in-app navigation.
     // PageViewTracker fires $pageview manually on every route change instead.
     capture_pageview: false,
+    // $pageleave carries how far down the page the visitor scrolled and
+    // how long they stayed; heatmaps show clicks and scroll on each page.
+    capture_pageleave: true,
+    enable_heatmaps: true,
     // GDPR: nothing is captured, and nothing is written to localStorage
     // or a cookie, until the visitor accepts via the cookie banner —
     // opt_out_capturing_by_default alone only blocks sending events, it

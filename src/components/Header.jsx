@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import content from '../lib/content.js'
 import logoLetters from '../assets/logo-letters.png'
-import { analytics } from '../lib/analytics.js'
+import { analytics, bookingUrl } from '../lib/analytics.js'
 
 // hideCta: leave out the header button (pages that carry their own booking link).
 export default function Header({ hideCta = false }) {
@@ -48,7 +48,7 @@ export default function Header({ hideCta = false }) {
           </div>
           {!hideCta && (
             <a
-              href={ctaLink}
+              href={bookingUrl(ctaLink, { campaign: 'site', content: 'header' })}
               target="_blank"
               rel="noreferrer"
               className="btn"

@@ -5,6 +5,8 @@ import { analytics } from '../lib/analytics.js'
 const PAGE_NAMES = {
   '/': 'Home',
   '/about': 'About',
+  '/product-revenue-map': 'Product Revenue Map',
+  '/revenue-map-call': 'Revenue Map Call',
   '/newsletter': 'Newsletter',
   '/datenschutzerklarung': 'Datenschutzerklärung',
   '/impressum': 'Impressum',
