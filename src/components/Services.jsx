@@ -2,7 +2,7 @@ import ReactMarkdown from 'react-markdown'
 import content from '../lib/content.js'
 import Reveal from './Reveal.jsx'
 import Icon from './Icon.jsx'
-import { analytics } from '../lib/analytics.js'
+import { analytics, bookingUrl } from '../lib/analytics.js'
 
 // The add-ons and the 12-week timeline in content/services.md aren't shown
 // in this design; the FAQ lives on the About page (Faq.jsx).
@@ -19,7 +19,7 @@ export default function Services() {
             {location && <ReactMarkdown>{location}</ReactMarkdown>}
           </div>
           <a
-            href={ctaLink}
+            href={bookingUrl(ctaLink, { campaign: 'home', content: 'services' })}
             target="_blank"
             rel="noreferrer"
             className="btn btn-lg btn-accent-2"

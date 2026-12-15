@@ -2,6 +2,7 @@ import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { CookieConsentProvider } from './lib/CookieConsentContext.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import PageViewTracker from './components/PageViewTracker.jsx'
+import EngagementTracker from './components/EngagementTracker.jsx'
 import CookieBanner from './components/CookieBanner.jsx'
 import CookiePreferencesButton from './components/CookiePreferencesButton.jsx'
 import Home from './pages/Home.jsx'
@@ -23,6 +24,7 @@ export default function App() {
     <CookieConsentProvider>
       <ScrollToTop />
       <PageViewTracker />
+      <EngagementTracker />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<AboutMe />} />
