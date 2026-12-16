@@ -2,25 +2,28 @@
 # While this is true, the homepage section shows the teaser below instead
 # of the Product Revenue Map. The page itself has its own switches in
 # content/product-revenue-map.md.
-comingSoon: true
+comingSoon: false
 teaser:
   label: "Coming soon"
   title: "Something exciting is cooking"
   body: "Stay tuned."
-label: "My approach"
-title: "The Product Revenue Map"
+label: "Start here"
+title: "The Revenue Map Call"
 tagline: "Which revenue gap has nobody looked at yet?"
-listTitle: "What you get"
+listTitle: "What you leave with"
 items:
-  - icon: "verdict"
-    title: "A verdict on your changes:"
-    body: "which of your recent launches and tests paid off, and which didn't."
   - icon: "gap"
-    title: "The next 2 to 3 experiments:"
-    body: "planned on your biggest gap, with a euro figure on what it's worth."
+    title: "The gap to look at first:"
+    body: "new users, payers, what they pay, or how long they stay."
+  - icon: "verdict"
+    title: "The likely reason:"
+    body: "why that part is stuck, said out loud."
+  - icon: "step-call"
+    title: "Your next step:"
+    body: "one your team can start on Monday."
 cta: "More info"
-ctaLink: "/product-revenue-map/"
+ctaLink: "/revenue-map-call/"
 ---
-Every product leaks money somewhere between the first open and the renewal. **In one week, I show you which of your recent changes paid off, and where you lose paying users.**
+A 1-hour call for founders of apps, games and subscription products. **You tell me what you shipped and tested this year. You leave with the revenue gap I'd look at first, and your next step.**
 
-Then I plan the next 2 to 3 experiments to close the biggest gap, with a euro figure on what it's worth.
+Normally €250. Free for the next 5 founders.
