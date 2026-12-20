@@ -496,15 +496,15 @@ unlisted: true
 
 metaTitle: "The Revenue Map Call | Miruna Popa"
 metaImage: "/og-revenue-map-call.jpg"
-metaDescription: "A 1-hour call for founders of apps, games and subscription products. You leave with the revenue gap I'd look at first, and your next step. Normally €250, free while I build this: 5 seats only."
+metaDescription: "A 1-hour 1:1 workshop for founders of apps, games and subscription products. You leave with the revenue gap I'd look at first, and your next step. Normally €250, free while I build this: 5 seats only."
 
-cta: "Book your call"
+cta: "Let's talk"
 ctaLink: "https://calendly.com/mirunapopa/revenue-map-call"
 
 hero:
   label: "The Revenue Map Call"
   title: "Which revenue gap has nobody looked at yet?"
-  body: "A 1-hour call for founders of apps, games and subscription products. You tell me what you shipped and tested this year. You leave with the revenue gap I'd look at first, and your next step."
+  body: "A 1-hour 1:1 workshop for founders of apps, games and subscription products. You tell me what you shipped and tested this year. You leave with the revenue gap I'd look at first, and your next step."
   note: "Normally €250. Free while I build this: 5 seats only."
 
 whyMe:
@@ -528,9 +528,9 @@ problem:
       body: "Every planning meeting starts with the same argument about what worked. Another quarter goes by before anyone sees it didn't help."
 
 leaveWith:
-  label: "The call"
-  title: "What you leave the call with"
-  intro: "60 minutes, 1:1, on video. You talk, I ask questions, then I tell you what I hear."
+  label: "The workshop"
+  title: "What you leave the workshop with"
+  intro: "A 60-minute 1:1 workshop. You talk, I ask questions, then I tell you what I hear."
   items:
     - title: "The gap to look at first"
       body: "Which part of revenue I'd look at first: new users, payers, what they pay, or how long they stay."
@@ -554,7 +554,7 @@ testimonials:
     quote: "What stood out to me most was her ability to turn complex business problems or product questions into hypothesis driven test plans."
 
 booking:
-  title: "Book your call"
+  title: "Let's set you up"
   was: "€250"
   price: "Free"
   line: "Normally €250. Free while I build this: 5 seats only."
